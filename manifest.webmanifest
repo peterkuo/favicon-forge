@@ -1,6 +1,6 @@
 {
-  "name": "favicon-forge",
-  "short_name": "favicon-forge",
+  "name": "Favicon Packager",
+  "short_name": "Favicon Pack",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

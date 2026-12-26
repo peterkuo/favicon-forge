@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="favicon-forge — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Create real multi-size favicon.ico, Apple touch icon, PWA PNG icons and HTML link tags 100% locally in your browser.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="favicon-forge">
-  <meta property="og:description" content="favicon-forge — a simple offline counter for phones, tablets and desktops.">
-  <title>favicon-forge</title>
+  <meta property="og:title" content="Favicon Packager">
+  <meta property="og:description" content="Local-only favicon and app icon kit packager: ICO (16/32/48), Apple touch icon (180), PWA 192/512 and HTML snippet in one ZIP.">
+  <title>Favicon Packager</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./packager.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,54 +25,395 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">favicon-forge</strong>
-      <small id="version" dir="ltr"></small>
-      <select id="language" aria-label="Language"></select>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#2e5244"/>
+          <rect x="11" y="6" width="14" height="14" rx="3" fill="#4c7362"/>
+          <rect x="6" y="10" width="15" height="15" rx="3.2" fill="#f5f3ec"/>
+          <rect x="9.2" y="13.2" width="2.4" height="8.6" rx="0.6" fill="#2e5244"/>
+          <rect x="9.2" y="13.2" width="6.8" height="2.2" rx="0.6" fill="#2e5244"/>
+          <rect x="9.2" y="16.8" width="5.2" height="2.1" rx="0.6" fill="#2e5244"/>
+          <circle cx="17.5" cy="21" r="1.6" fill="#a84a32"/>
+        </svg>
+        <div class="brand-text">
+          <h1 id="appTitle" data-text="appTitle">Favicon Packager</h1>
+          <span class="meta-line" dir="ltr">
+            <span id="version">v001</span>
+            <span class="beta-badge">· Beta</span>
+            <span class="author-text">by TaiOne</span>
+          </span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="privacy-pill" data-text="privacyBadge">100% local · Zero upload</span>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/>
+            <circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <!-- Live preview stage -->
+      <section class="panel stage-panel" aria-labelledby="previewHeading">
+        <div class="panel-head">
+          <h2 id="previewHeading" data-text="previewTitle">Live preview</h2>
+          <span class="size-estimate" id="sizeEstimate" dir="ltr">ICO · 16–512 px</span>
+        </div>
+
+        <div class="tabs-preview">
+          <div class="browser-tab tab-light" aria-label="Light browser tab preview">
+            <span class="tab-label" data-text="previewLight">Light tab</span>
+            <div class="tab-chrome">
+              <div class="tab-pill">
+                <canvas id="previewTabLight" width="16" height="16"></canvas>
+                <span class="tab-title" id="tabTitleLight">My App</span>
+                <span class="tab-close" aria-hidden="true">×</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="browser-tab tab-dark" aria-label="Dark browser tab preview">
+            <span class="tab-label" data-text="previewDark">Dark tab</span>
+            <div class="tab-chrome">
+              <div class="tab-pill">
+                <canvas id="previewTabDark" width="16" height="16"></canvas>
+                <span class="tab-title" id="tabTitleDark">My App</span>
+                <span class="tab-close" aria-hidden="true">×</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="devices-preview">
+          <div class="device-tile">
+            <div class="tile-stage checker">
+              <canvas id="previewIos" class="ios-icon" width="120" height="120"></canvas>
+            </div>
+            <span class="tile-caption" id="iosCaption">My App</span>
+            <small class="tile-meta" data-text="previewIos">iOS Home</small>
+          </div>
+          <div class="device-tile">
+            <div class="tile-stage checker">
+              <canvas id="previewAndroid" class="android-icon" width="120" height="120"></canvas>
+            </div>
+            <span class="tile-caption" id="androidCaption">My App</span>
+            <small class="tile-meta" data-text="previewAndroid">Android Maskable</small>
+          </div>
+        </div>
+
+        <div class="sizes-strip">
+          <span class="strip-label" data-text="previewSizes">Actual pixel sizes</span>
+          <div class="sizes-row" dir="ltr">
+            <figure>
+              <div class="px-box checker"><canvas id="preview16" width="16" height="16"></canvas></div>
+              <figcaption>16</figcaption>
+            </figure>
+            <figure>
+              <div class="px-box checker"><canvas id="preview32" width="32" height="32"></canvas></div>
+              <figcaption>32</figcaption>
+            </figure>
+            <figure>
+              <div class="px-box checker"><canvas id="preview48" width="48" height="48"></canvas></div>
+              <figcaption>48</figcaption>
+            </figure>
+            <figure>
+              <div class="px-box checker"><canvas id="preview64" width="64" height="64"></canvas></div>
+              <figcaption>64</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="export-group">
+          <button id="downloadZip" type="button" class="primary-btn">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 19h14"/>
+            </svg>
+            <span id="downloadZipLabel" data-text="downloadZip">Download Icon ZIP</span>
+          </button>
+          <div class="secondary-actions">
+            <button id="copySnippet" type="button" class="secondary-btn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+              </svg>
+              <span data-text="copySnippet">Copy HTML</span>
+            </button>
+            <button id="sharePreset" type="button" class="secondary-btn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="2.5"/>
+                <circle cx="6" cy="12" r="2.5"/>
+                <circle cx="18" cy="19" r="2.5"/>
+                <path d="m8.2 10.7 7.6-4.4M8.2 13.3l7.6 4.4"/>
+              </svg>
+              <span data-text="sharePreset">Share preset</span>
+            </button>
+          </div>
+        </div>
+
+        <details class="snippet-box" id="snippetBox">
+          <summary data-text="snippetSummary">View HTML &lt;link&gt; tags</summary>
+          <pre id="snippetCode" dir="ltr"></pre>
+        </details>
+      </section>
+
+      <!-- Editor controls panel -->
+      <section class="panel controls-panel" aria-label="Icon designer controls">
+        <div class="mode-tabs" role="tablist">
+          <button id="modeText" type="button" role="tab" aria-selected="true" aria-controls="panelText" class="mode-tab active">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 6h14M12 6v13M9 19h6"/>
+            </svg>
+            <span data-text="tabText">Monogram</span>
+          </button>
+          <button id="modeImage" type="button" role="tab" aria-selected="false" aria-controls="panelImage" class="mode-tab">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="9" cy="10" r="1.5"/>
+              <path d="m21 16-5-5-8 8"/>
+            </svg>
+            <span data-text="tabImage">Upload image</span>
+          </button>
+        </div>
+
+        <!-- Text / Monogram editor -->
+        <div id="panelText" class="mode-panel" role="tabpanel" aria-labelledby="modeText">
+          <div class="field-row two-col">
+            <label class="field">
+              <span class="field-label" data-text="glyphLabel">Characters</span>
+              <input id="glyphInput" type="text" maxlength="4" value="F" autocomplete="off" spellcheck="false" class="glyph-input">
+            </label>
+            <label class="field">
+              <span class="field-label" data-text="fontLabel">Font style</span>
+              <select id="fontSelect">
+                <option value="sans" data-text="fontSans">Sans</option>
+                <option value="serif" data-text="fontSerif">Serif</option>
+                <option value="mono" data-text="fontMono">Mono</option>
+                <option value="rounded" data-text="fontRounded">Rounded</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <span class="field-label" data-text="presetsLabel">Palette</span>
+            </div>
+            <div id="presetStrip" class="preset-strip" role="group" aria-label="Color palettes"></div>
+          </div>
+
+          <div class="color-row">
+            <label class="color-chip">
+              <span class="field-label" data-text="bgLabel">Background</span>
+              <span class="color-control">
+                <input id="bgColor" type="color" value="#2e5244">
+                <code id="bgHex" dir="ltr">#2e5244</code>
+              </span>
+            </label>
+            <label class="color-chip">
+              <span class="field-label" data-text="fgLabel">Glyph</span>
+              <span class="color-control">
+                <input id="fgColor" type="color" value="#f5f3ec">
+                <code id="fgHex" dir="ltr">#f5f3ec</code>
+              </span>
+            </label>
+            <button id="swapColors" type="button" class="ghost-btn swap-btn" data-text="swapColors">Swap</button>
+          </div>
+
+          <div class="field-row two-col align-center">
+            <div class="field">
+              <span class="field-label" data-text="styleLabel">Fill</span>
+              <div class="seg-group">
+                <button id="styleSolid" type="button" class="seg-btn active" data-text="styleSolid">Solid</button>
+                <button id="styleGradient" type="button" class="seg-btn" data-text="styleGradient">Gradient</button>
+              </div>
+            </div>
+            <label class="color-chip" id="bg2Wrap" hidden>
+              <span class="field-label" data-text="bg2Label">Gradient end</span>
+              <span class="color-control">
+                <input id="bg2Color" type="color" value="#1f3a30">
+                <code id="bg2Hex" dir="ltr">#1f3a30</code>
+              </span>
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="textScale" class="field-label" data-text="scaleLabel">Glyph size</label>
+              <output id="textScaleVal" class="num-out" dir="ltr">62%</output>
+            </div>
+            <input id="textScale" type="range" min="32" max="86" value="62">
+          </div>
+        </div>
+
+        <!-- Image Upload editor -->
+        <div id="panelImage" class="mode-panel" role="tabpanel" aria-labelledby="modeImage" hidden>
+          <div id="dropZone" class="drop-zone">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" hidden>
+            <div id="dropEmpty" class="drop-empty">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 16V4"/>
+                <path d="m7 9 5-5 5 5"/>
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <p class="drop-prompt" data-text="dropPrompt">Drop image here or choose file</p>
+              <small class="drop-hint" data-text="dropHint">PNG, JPG, WebP, SVG or GIF · Stays on device</small>
+              <button id="chooseFile" type="button" class="secondary-btn" data-text="chooseFile">Choose image</button>
+            </div>
+            <div id="dropLoaded" class="drop-loaded" hidden>
+              <img id="uploadThumb" alt="">
+              <div class="upload-meta">
+                <strong id="uploadName">image.png</strong>
+                <span id="uploadDims" class="num-out" dir="ltr">512 × 512</span>
+              </div>
+              <div class="upload-actions">
+                <button id="replaceFile" type="button" class="ghost-btn" data-text="chooseFile">Choose image</button>
+                <button id="removeImage" type="button" class="ghost-btn danger-text" data-text="removeImage">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row two-col">
+            <div class="field">
+              <span class="field-label" data-text="fitLabel">Framing</span>
+              <div class="seg-group">
+                <button id="fitContain" type="button" class="seg-btn active" data-text="fitContain">Fit</button>
+                <button id="fitCover" type="button" class="seg-btn" data-text="fitCover">Fill</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="imgScale" class="field-label" data-text="imgScaleLabel">Scale</label>
+                <output id="imgScaleVal" class="num-out" dir="ltr">84%</output>
+              </div>
+              <input id="imgScale" type="range" min="50" max="140" value="84">
+            </div>
+          </div>
+
+          <div class="field-row two-col align-center">
+            <label class="color-chip">
+              <span class="field-label" data-text="backdropLabel">Backdrop</span>
+              <span class="color-control">
+                <input id="imgBgColor" type="color" value="#ffffff">
+                <code id="imgBgHex" dir="ltr">#ffffff</code>
+              </span>
+            </label>
+            <label class="check-row">
+              <input id="imgTransparent" type="checkbox">
+              <span data-text="transparentBg">Keep transparent</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Shared corner radius -->
+        <div class="field shared-field">
+          <div class="label-row">
+            <label for="radiusRange" class="field-label" data-text="radiusLabel">Corners</label>
+            <output id="radiusVal" class="num-out" dir="ltr">22%</output>
+          </div>
+          <input id="radiusRange" type="range" min="0" max="50" value="22">
+          <div class="seg-group shape-chips">
+            <button id="shapeSquare" type="button" class="seg-btn" data-text="shapeSquare">Square</button>
+            <button id="shapeRounded" type="button" class="seg-btn active" data-text="shapeRounded">Rounded</button>
+            <button id="shapeCircle" type="button" class="seg-btn" data-text="shapeCircle">Circle</button>
+          </div>
+        </div>
+
+        <!-- Optional manifest & export tweaks -->
+        <details class="options-box">
+          <summary data-text="moreOptions">Manifest &amp; export options</summary>
+          <div class="options-inner">
+            <label class="field">
+              <span class="field-label" data-text="appNameLabel">Site / app name</span>
+              <input id="appNameInput" type="text" maxlength="48" value="My App" autocomplete="off">
+            </label>
+            <label class="check-row">
+              <input id="appleOpaque" type="checkbox" checked>
+              <span data-text="appleOpaqueLabel">Solid fill for iOS touch icon (avoids black corners)</span>
+            </label>
+          </div>
+        </details>
+
+        <div class="panel-foot">
+          <button id="resetDesign" type="button" class="ghost-btn danger-text" data-text="resetDesign">Reset</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <button id="close" class="icon-btn" aria-label="Close">×</button>
     </form>
-    <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="favicon-forge.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
-    <!-- /web:install -->
+
+    <div class="dialog-lang">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <section class="help-section">
+      <h3 data-text="helpIntroTitle">Quick start</h3>
+      <p data-text="helpIntro1"></p>
+      <p data-text="helpIntro2"></p>
+      <p data-text="helpIntro3"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="helpPrivacyTitle">Privacy &amp; local-only</h3>
+      <p data-text="helpPrivacyBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="helpShortcutsTitle">Share &amp; shortcuts</h3>
+      <p data-text="helpShortcutsBody"></p>
+      <p class="beta-note" data-text="helpBetaNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="installTitle">Install &amp; offline copy</h3>
+      <!-- web:install -->
+      <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./offline.html" download="favicon-forge.html">
+        <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Version history</summary>
+        <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" role="status" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      </details>
+      <h4>iPhone / iPad</h4>
+      <p data-text="installApple"></p>
+      <h4>Android</h4>
+      <p data-text="installAndroid"></p>
+      <!-- /web:install -->
+    </section>
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
+        <a id="directory" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="directoryLink">Explore more tools by TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=favicon-forge&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" hidden>Undo</button>
+  </div>
 </body>
 </html>

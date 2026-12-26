@@ -178,6 +178,12 @@ async function checkVisibleButtonsLiveness(page, failures, label = 'liveness') {
 async function checkExtremeLocales(page, failures) {
   const select = page.locator('#language');
   if (!(await select.count())) return 0;
+  const helpBtn = page.locator('#help');
+  let openedHelp = false;
+  if (!(await select.isVisible().catch(() => false)) && (await helpBtn.count())) {
+    await helpBtn.click();
+    openedHelp = true;
+  }
   let tested = 0;
   for (const lang of ['de', 'ar']) {
     const hasOpt = await select.evaluate((el, code) => [...el.options].some(o => o.value === code), lang);
@@ -190,6 +196,9 @@ async function checkExtremeLocales(page, failures) {
     if (overflow) failures.push(`[locale:${lang}] horizontal overflow detected`);
     if (lang === 'ar' && dir !== 'rtl') failures.push(`[locale:ar] expected dir="rtl", got "${dir}"`);
     tested++;
+  }
+  if (openedHelp) {
+    await page.evaluate(() => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); });
   }
   return tested;
 }

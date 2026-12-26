@@ -1,41 +1,57 @@
 # favicon-forge 接手紀錄
 
+> **交付狀態：`v001 · Beta` 已完成本機交付與驗收，待 GH 發布員統一建倉發布。**
+> （本專案未執行 `gh repo create`、`git push` 或啟用 GitHub Pages，依 GH 單線解耦原則交由常駐窗口「GH 發布員」接手。）
+
 ## 施工前查核與適用條件
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- **查核日期**：2026-12-26
+- **規範來源**：`C:\projects\webApp\AGENTS.md`、`webapp-kit\AGENTS.md`、`publishing.md`、`docs\TASTE.md`、`languages.md`、`design.md`、`legal.md`
+- **產品分類**：通用型純靜態工具（`C` 類，無硬地區限定，公開清單不標 `data-region`）
+- **裝置策略**：全裝置（行動裝置優先，桌機採雙欄工作室排版，手機單欄直覺操作，全控件 ≥ 44×44px）
+- **分享歸類（R053）**：生成器／帶參數設定型工具 → 分享按鈕置於**主頁**（`#sharePreset`），僅輸出可讀摘要＋`#...` 幾何文字設計參數，上傳圖片僅留記憶體絕不外傳。
+- **意見與許願箱**：位於「？」說明頁底部（`#feedback`），固定指向 `https://peterkuo.github.io/webApps/feedback/?app=favicon-forge&v=v001&lang=...`，保留於 `offline.html` 並於 `tools/verify.mjs` 精確白名單放行。
+- **不適用項**：無 Siri 捷徑需求（R035／R038 不適用）、無音訊／麥克風／鏡頭需求、無多難度 AI 或複雜狀態機。
+- **Beta 期暫緩項（轉正前補齊）**：完整 16 語系工具內文翻譯（目前 `zh-TW` 與 `en` 完整，其餘 16 語暫時回退英文工具標籤並保留共用 18 語與 `ar` RTL）、5 角色黑盒假人驗貨（Persona QA）、實機 iOS/Android 觸控與主畫面圖示安裝實測。
 
-## 預覽編號
+## 預覽編號與交付版本
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- **目前版本**：`v001 · Beta`（`version.js` 為 `const RELEASE = 'v001';`）
+- **離線單檔**：已由 `node tools/prepare-preview.mjs` 建置 `offline.html`
 
-## 歷史版本
+## 功能與檔案分工
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- `packager.js`：零依賴二進位封裝核心（IEEE 802.3 CRC-32、PNG-in-ICO 多尺寸 16/32/48px 容器、STORE ZIP 打包器、逐步降採樣 `downscaleCanvas`、光學置中 `renderMaster`、`site.webmanifest`、`snippet.html`、`README.txt`、安全 `#...` 分享雜湊編解碼）。
+- `app.js`：文字／圖片雙模式設計器、即時 4 情境預覽（淺色分頁、深色分頁、iOS 主畫面、Android 適應性圓形遮罩）＋16/32/48/64px 像素尺寸列、拖曳／選檔、含 Undo Toast 的移除圖片與重設設計（R098/R099）、`localStorage` 安全包裝（`schemaVersion: 1`，不存上傳圖片）。
+- `index.html` / `style.css`：Muji 風格低彩度紙本製圖桌美學（`#f5f3ec`／`#2e5244`）、頂列極簡 R100（語系切換收進「？」頂端）、純 SVG 線條圖示（零 emoji 按鈕）、`tabular-nums` 等寬防抖動、`popover="manual"` Top Layer Toast。
+- `tools/icons.mjs`：純 Node.js 4×4 超採樣繪製 `icons/app-180.png`、`app-192.png`、`app-512.png`。
+- `tools/directory-names.json`：已填齊全部 **18 語系**簡短在地名稱（繁中「網站圖示產生器」、英文「Favicon Packager」）。
+- `tools/verify.mjs`：完整保留範本檢查，新增 `offline.html` 嚴格雙白名單（`feedback/` 與 `webApps/`）、ICO 二進位結構與 PNG 簽章、ZIP CRC-32 往返解包與分享參數安全邊界測試。
 
-## 正式站瀏覽統計
+## 建議公開清單單行簡介（供 GH 發布員與公關參考）
 
-- 使用 taione 的 GoatCounter，限定正式站 /favicon-forge/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
+- **en**: Create real multi-size `favicon.ico`, Apple touch icon, PWA PNGs, and HTML `<link>` tags locally in one ZIP — zero uploads.
+- **zh-TW**: 100% 本機一鍵打包真實 `favicon.ico`（16/32/48）、iOS/Android App 圖示與 HTML 標籤 ZIP，零上傳離線可用。
 
-## 共用測試清單
+## 正式站與清單狀態（待 GH 發布員接手）
 
-依 webapp-kit 的 publishing.md 把 favicon-forge 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
+- **預計儲存庫**：`https://github.com/peterkuo/favicon-forge`（公開，分支 `main`，Pages 來源 `main` 根目錄）
+- **預計正式網址**：`https://peterkuo.github.io/favicon-forge/`
+- **Local 測試清單**：已透過 `catalog.mjs --add favicon-forge` 登記（見下方驗證）。
+- **GitHub 建倉 / 推送 / Pages / 公開目錄**：待 GH 發布員統一執行，並於上線後投遞 `directory-queue`。
+- **歷史版本**：首發 `history/index.json` 為 `[]`。
 
-## GitHub 公開目錄與頂端驗收
+## 已測項目與結果
 
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- **本機自動化驗證（2026-12-26）**：
+  - `node tools/icons.mjs`：PASS（產出 `icons/app-180.png`、`app-192.png`、`app-512.png`，4×4 超採樣純 Node.js 繪製）
+  - `node tools/prepare-preview.mjs`：PASS（`Preview v001`，重建 `offline.html`）
+  - `node --test tools/verify.mjs`：PASS（`21/21` 通過、`0` 失敗、`0` 略過；涵蓋 18 語欄位、離線雙白名單、SW 快取隔離、GoatCounter 隔離、`history.mjs` 封存安全、`directory-names.json` 18 語、PNG-in-ICO 標頭與位移、ZIP CRC-32 往返解包、分享雜湊邊界安全）
+  - `node ../webapp-kit/tools/stability-lint.mjs favicon-forge`：PASS（`0 error(s), 0 warn(s)`）
+  - `node ../webapp-kit/tools/stability-smoke.mjs favicon-forge --wait 180`：PASS（`5/5 gates`：clean-load、corrupt-storage、3 viewports overflow、offline-mode、rapid-clicks）
+  - **深度 CDP 實瀏覽器檢核（經 `concurrency-gate.mjs` 排隊）**：PASS（實際生成 `33344 B` ZIP，解包核實 11 檔齊全、真實 PNG-in-ICO 16/32/48 與 180/192/512 PNG 尺寸精確；桌機 `1280×800` 與手機 `390×844` 全可見控件與展開面板＋圖片模式通過 `elementFromPoint` Hit-Test 與最小觸控高度；`zh-TW`/`de`/`ar` RTL 零溢位與 `#feedback` 連結參數正確；Reset + Top Layer Toast Undo 與 `localStorage` 重整還原通過；`file://offline.html` 離線實開可正常打包 `33344 B` ZIP；0 `console.error`／`pageerror`）
+- **待辦與實機未驗項目（轉正移除 Beta 前補齊）**：
+  - GitHub 建倉、推送、Pages 啟用、`directory-queue` 投遞（交由 GH 發布員統一處理）
+  - 其餘 16 語系工具專屬標籤完整翻譯
+  - 5 角色黑盒假人驗貨（Persona QA）
+  - 實機 iPhone Safari / Android Chrome 主畫面圖示安裝與下載 ZIP 解壓驗證

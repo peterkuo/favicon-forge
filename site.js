@@ -1,8 +1,11 @@
 'use strict';
 
-// Adapt this guard when replacing the counter. Preserve any work in progress.
+// Preserve work in progress while packaging an icon archive.
 function canApplyUpdate() {
-  return count === 0;
+  if (typeof window !== 'undefined' && typeof window.__faviconForgeBusy === 'function') {
+    return !window.__faviconForgeBusy();
+  }
+  return true;
 }
 
 const installedMode = navigator.standalone === true ||
@@ -19,10 +22,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     status.textContent = messages[document.documentElement.lang][key];
   }
 
-  // On a first, uncontrolled visit the network has already supplied this page.
   if (!workers.controller) {
     workers.ready.then(reg => reg.active.postMessage(installedMode ? 'prime-installed' : 'prime-browser'))
-      .catch(()=>{});
+      .catch(() => {});
   }
   const hint = document.querySelector('[data-text="browserUpdates"]');
   if (installedMode && hint) {
@@ -48,7 +50,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       if (version <= Number(RELEASE.slice(1))) report('latest');
       else {
         report('updated');
-        // Only reload while the person who requested the update is still here.
         if (document.visibilityState === 'visible' && document.querySelector('dialog').open &&
             canApplyUpdate()) location.reload();
       }
@@ -78,7 +79,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     fetch(endpoint, {
       mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin',
       cache: 'no-store'
-    }).catch(() => {}); // A blocked counter must not affect the tool.
+    }).catch(() => {});
   }
   document.addEventListener('visibilitychange', countVisit);
   countVisit();

@@ -1,6 +1,6 @@
 'use strict';
 
-const messages = {
+const BASE_SHARED = {
   "en": {
     "name": "English",
     "pastTitle": "Version history",
@@ -30,7 +30,9 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "directoryLink": "Explore more tools by TaiOne ↗",
+    "directoryAria": "Explore more tools by TaiOne (opens in a new tab)"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -61,7 +63,9 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "directoryLink": "查看 TaiOne 的其他應用程式 ↗",
+    "directoryAria": "查看 TaiOne 的其他應用程式（另開分頁）"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -92,7 +96,9 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "directoryLink": "查看 TaiOne 的其他应用 ↗",
+    "directoryAria": "查看 TaiOne 的其他应用（在新标签页打开）"
   },
   "ja": {
     "name": "日本語",
@@ -123,7 +129,9 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "directoryLink": "TaiOne の他のアプリを見る ↗",
+    "directoryAria": "TaiOne の他のアプリを見る（新しいタブで開く）"
   },
   "ko": {
     "name": "한국어",
@@ -154,7 +162,9 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "directoryLink": "TaiOne의 다른 도구 보기 ↗",
+    "directoryAria": "TaiOne의 다른 도구 보기 (새 탭에서 열림)"
   },
   "es": {
     "name": "Español",
@@ -185,7 +195,9 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "directoryLink": "Ver más herramientas de TaiOne ↗",
+    "directoryAria": "Ver más herramientas de TaiOne (abre una nueva pestaña)"
   },
   "pt": {
     "name": "Português",
@@ -216,7 +228,9 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "directoryLink": "Ver mais ferramentas de TaiOne ↗",
+    "directoryAria": "Ver mais ferramentas de TaiOne (abre em nova aba)"
   },
   "fr": {
     "name": "Français",
@@ -247,7 +261,9 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "directoryLink": "Autres outils de TaiOne ↗",
+    "directoryAria": "Autres outils de TaiOne (nouvel onglet)"
   },
   "de": {
     "name": "Deutsch",
@@ -278,7 +294,9 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "directoryLink": "Weitere Tools von TaiOne ↗",
+    "directoryAria": "Weitere Tools von TaiOne (neuer Tab)"
   },
   "it": {
     "name": "Italiano",
@@ -309,7 +327,9 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "directoryLink": "Altri strumenti di TaiOne ↗",
+    "directoryAria": "Altri strumenti di TaiOne (nuova scheda)"
   },
   "ru": {
     "name": "Русский",
@@ -340,7 +360,9 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "directoryLink": "Другие инструменты TaiOne ↗",
+    "directoryAria": "Другие инструменты TaiOne (в новой вкладке)"
   },
   "tr": {
     "name": "Türkçe",
@@ -371,7 +393,9 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "directoryLink": "TaiOne’ın diğer araçları ↗",
+    "directoryAria": "TaiOne’ın diğer araçları (yeni sekmede açılır)"
   },
   "ar": {
     "name": "العربية",
@@ -402,7 +426,9 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "directoryLink": "أدوات TaiOne الأخرى ↗",
+    "directoryAria": "أدوات TaiOne الأخرى (تفتح في علامة تبويب جديدة)"
   },
   "hi": {
     "name": "हिन्दी",
@@ -433,7 +459,9 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "directoryLink": "TaiOne के अन्य टूल देखें ↗",
+    "directoryAria": "TaiOne के अन्य टूल देखें (नए टैब में खुलता है)"
   },
   "bn": {
     "name": "বাংলা",
@@ -464,7 +492,9 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "directoryLink": "TaiOne-এর অন্যান্য টুল ↗",
+    "directoryAria": "TaiOne-এর অন্যান্য টুল (নতুন ট্যাবে খুলবে)"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -495,7 +525,9 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "directoryLink": "Alat TaiOne lainnya ↗",
+    "directoryAria": "Alat TaiOne lainnya (buka di tab baru)"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -526,7 +558,9 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "directoryLink": "Các công cụ khác của TaiOne ↗",
+    "directoryAria": "Các công cụ khác của TaiOne (mở tab mới)"
   },
   "th": {
     "name": "ไทย",
@@ -557,9 +591,196 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "directoryLink": "เครื่องมืออื่นของ TaiOne ↗",
+    "directoryAria": "เครื่องมืออื่นของ TaiOne (เปิดแท็บใหม่)"
   }
 };
+
+// Beta v001: full zh-TW and en app UI; other 16 locales safely fall back to English for
+// tool-specific labels while preserving all inherited kit strings & RTL/display-name support.
+const APP_EN = {
+  "appTitle": "Favicon Packager",
+  "tabText": "Monogram",
+  "tabImage": "Upload image",
+  "glyphLabel": "Characters",
+  "fontLabel": "Font style",
+  "fontSans": "Sans",
+  "fontSerif": "Serif",
+  "fontMono": "Mono",
+  "fontRounded": "Rounded",
+  "presetsLabel": "Palette",
+  "bgLabel": "Background",
+  "fgLabel": "Glyph",
+  "bg2Label": "Gradient end",
+  "swapColors": "Swap",
+  "styleLabel": "Fill",
+  "styleSolid": "Solid",
+  "styleGradient": "Gradient",
+  "radiusLabel": "Corners",
+  "shapeSquare": "Square",
+  "shapeRounded": "Rounded",
+  "shapeCircle": "Circle",
+  "scaleLabel": "Glyph size",
+  "dropPrompt": "Drop image here or choose file",
+  "dropHint": "PNG, JPG, WebP, SVG or GIF · Stays on device",
+  "chooseFile": "Choose image",
+  "removeImage": "Remove",
+  "fitLabel": "Framing",
+  "fitContain": "Fit",
+  "fitCover": "Fill",
+  "imgScaleLabel": "Scale",
+  "transparentBg": "Keep transparent",
+  "backdropLabel": "Backdrop",
+  "appleOpaqueLabel": "Solid fill for iOS touch icon (avoids black corners)",
+  "moreOptions": "Manifest & export options",
+  "appNameLabel": "Site / app name",
+  "previewTitle": "Live preview",
+  "previewLight": "Light tab",
+  "previewDark": "Dark tab",
+  "previewIos": "iOS Home",
+  "previewAndroid": "Android Maskable",
+  "previewSizes": "Actual pixel sizes",
+  "downloadZip": "Download Icon ZIP",
+  "copySnippet": "Copy HTML",
+  "sharePreset": "Share preset",
+  "resetDesign": "Reset",
+  "snippetSummary": "View HTML <link> tags",
+  "privacyBadge": "100% local · Zero upload",
+  "packing": "Packing ZIP…",
+  "zipReady": "Downloaded favicon-pack.zip",
+  "zipError": "Could not build icon kit. Try another image.",
+  "snippetCopied": "HTML <link> tags copied",
+  "shareCopied": "Preset share link copied",
+  "shareImageNote": "Uploaded images stay local. Copied tool link only.",
+  "copyFailed": "Copy failed. Select text manually.",
+  "invalidFile": "Choose a valid PNG, JPG, WebP, SVG or GIF image.",
+  "fileTooLarge": "Image exceeds 12 MB. Use a smaller file.",
+  "imageRemoved": "Image removed",
+  "designReset": "Design reset to default",
+  "undo": "Undo",
+  "presetApplied": "Shared preset loaded",
+  "uploadReady": "Local image ready",
+  "helpIntroTitle": "Quick start",
+  "helpIntro1": "Use Monogram to style 1–3 characters with a palette, font and corner radius, or switch to Upload image for PNG, SVG, WebP or JPG.",
+  "helpIntro2": "Review Light tab, Dark tab, iOS Home, Android Maskable and the 16 px pixel strip before exporting.",
+  "helpIntro3": "Click Download Icon ZIP to save real binary favicon.ico (16/32/48 px), apple-touch-icon.png (180 px), icon-192.png, icon-512.png, icon-512-maskable.png, site.webmanifest and snippet.html.",
+  "helpPrivacyTitle": "Privacy & local-only",
+  "helpPrivacyBody": "Every image is decoded, downscaled and packed into ICO and ZIP bytes inside browser memory. Files are never uploaded, saved to browser storage, or embedded in share links.",
+  "helpShortcutsTitle": "Share & shortcuts",
+  "helpShortcutsBody": "Monogram presets share safely via the URL fragment after #. Press ? for help, Esc to close, or Ctrl+S / ⌘S to save an offline HTML copy.",
+  "helpBetaNote": "Beta v001 includes full English and Traditional Chinese UI; other languages temporarily fall back to English for tool labels.",
+  "installTitle": "Install & offline copy",
+  "shareSummary": "Icon kit design"
+};
+
+const APP_ZH_TW = {
+  "appTitle": "網站圖示產生器",
+  "tabText": "文字設計",
+  "tabImage": "上傳圖片",
+  "glyphLabel": "文字或符號",
+  "fontLabel": "字體風格",
+  "fontSans": "黑體",
+  "fontSerif": "明體",
+  "fontMono": "等寬",
+  "fontRounded": "圓體",
+  "presetsLabel": "配色範本",
+  "bgLabel": "背景色",
+  "fgLabel": "文字色",
+  "bg2Label": "漸層終色",
+  "swapColors": "互換",
+  "styleLabel": "填充風格",
+  "styleSolid": "純色",
+  "styleGradient": "柔和漸層",
+  "radiusLabel": "圓角",
+  "shapeSquare": "方形",
+  "shapeRounded": "圓角",
+  "shapeCircle": "圓形",
+  "scaleLabel": "文字比例",
+  "dropPrompt": "拖曳圖片至此，或選擇檔案",
+  "dropHint": "支援 PNG、JPG、WebP、SVG、GIF・僅在本機處理",
+  "chooseFile": "選擇圖片",
+  "removeImage": "移除",
+  "fitLabel": "裁切方式",
+  "fitContain": "完整置入",
+  "fitCover": "填滿裁切",
+  "imgScaleLabel": "縮放比例",
+  "transparentBg": "保留透明底",
+  "backdropLabel": "補底顏色",
+  "appleOpaqueLabel": "iOS 圖示自動補滿底色（避免透明黑角）",
+  "moreOptions": "清單與匯出選項",
+  "appNameLabel": "網站／App 名稱",
+  "previewTitle": "即時預覽",
+  "previewLight": "淺色分頁",
+  "previewDark": "深色分頁",
+  "previewIos": "iOS 主畫面",
+  "previewAndroid": "Android 遮罩",
+  "previewSizes": "實際像素尺寸",
+  "downloadZip": "下載圖示套件 ZIP",
+  "copySnippet": "複製 HTML",
+  "sharePreset": "分享設計",
+  "resetDesign": "重設",
+  "snippetSummary": "檢視 HTML <link> 標籤",
+  "privacyBadge": "100% 本機處理・零上傳",
+  "packing": "正在打包 ZIP…",
+  "zipReady": "已下載 favicon-pack.zip",
+  "zipError": "打包失敗，請換一張圖片再試。",
+  "snippetCopied": "已複製 HTML <link> 標籤",
+  "shareCopied": "已複製設計分享連結",
+  "shareImageNote": "上傳圖片僅留本機，已改為複製工具連結。",
+  "copyFailed": "複製失敗，請手動選取文字。",
+  "invalidFile": "請選擇有效的 PNG、JPG、WebP、SVG 或 GIF 圖片。",
+  "fileTooLarge": "圖片超過 12 MB，請先縮小檔案。",
+  "imageRemoved": "已移除圖片",
+  "designReset": "已重設為預設樣式",
+  "undo": "復原",
+  "presetApplied": "已套用分享的設計",
+  "uploadReady": "已載入本機圖片",
+  "helpIntroTitle": "快速開始",
+  "helpIntro1": "使用「文字設計」輸入 1～3 個字元並選擇配色、字體與圓角，或切至「上傳圖片」匯入 PNG、SVG、WebP 或 JPG。",
+  "helpIntro2": "匯出前可即時檢視淺色分頁、深色分頁、iOS 主畫面、Android 遮罩與 16 px 像素清楚度。",
+  "helpIntro3": "點擊「下載圖示套件 ZIP」即可獲得真實二進位 favicon.ico（16／32／48 px）、apple-touch-icon.png（180 px）、icon-192.png、icon-512.png、icon-512-maskable.png、site.webmanifest 與 snippet.html。",
+  "helpPrivacyTitle": "隱私與本機處理",
+  "helpPrivacyBody": "所有圖片解碼、降採樣縮圖與 ICO／ZIP 打包都在瀏覽器記憶體完成；檔案絕不會上傳、寫入瀏覽器儲存空間或放進分享連結。",
+  "helpShortcutsTitle": "分享與快捷鍵",
+  "helpShortcutsBody": "文字設計可透過網址 # 後的參數安全分享。按 ? 開啟說明、Esc 關閉，Ctrl+S／⌘S 下載離線單檔 HTML。",
+  "helpBetaNote": "Beta v001 已完整提供繁體中文與英文介面；其餘 16 語系暫時安全回退英文工具標籤，轉正前一次補齊。",
+  "installTitle": "安裝與離線單檔",
+  "shareSummary": "圖示套件設計"
+};
+
+// Localized app display names in locales where we already have verified directory names
+const APP_TITLE_OVERRIDES = {
+  "zh-CN": "网站图标生成器",
+  "ja": "ファビコン作成",
+  "ko": "파비콘 생성기",
+  "es": "Generador de favicon",
+  "pt": "Gerador de favicon",
+  "fr": "Générateur de favicon",
+  "de": "Favicon-Generator",
+  "it": "Generatore di favicon",
+  "ru": "Генератор фавиконок",
+  "tr": "Favicon Oluşturucu",
+  "ar": "منشئ أيقونات المواقع",
+  "hi": "फ़ेविकॉन जनरेटर",
+  "bn": "ফেভিকন জেনারেটর",
+  "id": "Generator Favicon",
+  "vi": "Tạo Favicon",
+  "th": "ตัวสร้างฟาวิคอน"
+};
+
+const messages = {};
+for (const [code, base] of Object.entries(BASE_SHARED)) {
+  if (code === 'zh-TW') {
+    messages[code] = Object.assign({}, base, APP_ZH_TW);
+  } else if (code === 'en') {
+    messages[code] = Object.assign({}, base, APP_EN);
+  } else {
+    messages[code] = Object.assign({}, base, APP_EN, {
+      appTitle: APP_TITLE_OVERRIDES[code] || APP_EN.appTitle
+    });
+  }
+}
 
 function matchLanguage(tag) {
   if (!tag) return;
