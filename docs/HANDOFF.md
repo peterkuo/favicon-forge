@@ -55,3 +55,11 @@
   - 其餘 16 語系工具專屬標籤完整翻譯
   - 5 角色黑盒假人驗貨（Persona QA）
   - 實機 iPhone Safari / Android Chrome 主畫面圖示安裝與下載 ZIP 解壓驗證
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T16:45:36.737Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/favicon-forge（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/favicon-forge/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs favicon-forge --sync --queue` 投遞至 `webApps` 待合批收錄。
