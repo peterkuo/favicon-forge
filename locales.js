@@ -32,7 +32,8 @@ const BASE_SHARED = {
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
     "directoryLink": "Explore more tools by TaiOne ↗",
-    "directoryAria": "Explore more tools by TaiOne (opens in a new tab)"
+    "directoryAria": "Explore more tools by TaiOne (opens in a new tab)",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -65,7 +66,8 @@ const BASE_SHARED = {
     "updated": "新版已下載，下次開啟時生效。",
     "updateFailed": "更新失敗，請確認連線後再試。",
     "directoryLink": "查看 TaiOne 的其他應用程式 ↗",
-    "directoryAria": "查看 TaiOne 的其他應用程式（另開分頁）"
+    "directoryAria": "查看 TaiOne 的其他應用程式（另開分頁）",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -98,7 +100,8 @@ const BASE_SHARED = {
     "updated": "新版已下载，下次打开时生效。",
     "updateFailed": "更新失败，请检查网络后重试。",
     "directoryLink": "查看 TaiOne 的其他应用 ↗",
-    "directoryAria": "查看 TaiOne 的其他应用（在新标签页打开）"
+    "directoryAria": "查看 TaiOne 的其他应用（在新标签页打开）",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -131,7 +134,8 @@ const BASE_SHARED = {
     "updated": "次回起動時に新しいバージョンが適用されます。",
     "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
     "directoryLink": "TaiOne の他のアプリを見る ↗",
-    "directoryAria": "TaiOne の他のアプリを見る（新しいタブで開く）"
+    "directoryAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -164,7 +168,8 @@ const BASE_SHARED = {
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
     "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
     "directoryLink": "TaiOne의 다른 도구 보기 ↗",
-    "directoryAria": "TaiOne의 다른 도구 보기 (새 탭에서 열림)"
+    "directoryAria": "TaiOne의 다른 도구 보기 (새 탭에서 열림)",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -197,7 +202,8 @@ const BASE_SHARED = {
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
     "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
     "directoryLink": "Ver más herramientas de TaiOne ↗",
-    "directoryAria": "Ver más herramientas de TaiOne (abre una nueva pestaña)"
+    "directoryAria": "Ver más herramientas de TaiOne (abre una nueva pestaña)",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -230,7 +236,8 @@ const BASE_SHARED = {
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
     "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
     "directoryLink": "Ver mais ferramentas de TaiOne ↗",
-    "directoryAria": "Ver mais ferramentas de TaiOne (abre em nova aba)"
+    "directoryAria": "Ver mais ferramentas de TaiOne (abre em nova aba)",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -263,7 +270,8 @@ const BASE_SHARED = {
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
     "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
     "directoryLink": "Autres outils de TaiOne ↗",
-    "directoryAria": "Autres outils de TaiOne (nouvel onglet)"
+    "directoryAria": "Autres outils de TaiOne (nouvel onglet)",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -296,7 +304,8 @@ const BASE_SHARED = {
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
     "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
     "directoryLink": "Weitere Tools von TaiOne ↗",
-    "directoryAria": "Weitere Tools von TaiOne (neuer Tab)"
+    "directoryAria": "Weitere Tools von TaiOne (neuer Tab)",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -329,7 +338,8 @@ const BASE_SHARED = {
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
     "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
     "directoryLink": "Altri strumenti di TaiOne ↗",
-    "directoryAria": "Altri strumenti di TaiOne (nuova scheda)"
+    "directoryAria": "Altri strumenti di TaiOne (nuova scheda)",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -362,7 +372,8 @@ const BASE_SHARED = {
     "updated": "Новая версия будет доступна при следующем запуске.",
     "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
     "directoryLink": "Другие инструменты TaiOne ↗",
-    "directoryAria": "Другие инструменты TaiOne (в новой вкладке)"
+    "directoryAria": "Другие инструменты TaiOne (в новой вкладке)",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -395,7 +406,8 @@ const BASE_SHARED = {
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
     "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
     "directoryLink": "TaiOne’ın diğer araçları ↗",
-    "directoryAria": "TaiOne’ın diğer araçları (yeni sekmede açılır)"
+    "directoryAria": "TaiOne’ın diğer araçları (yeni sekmede açılır)",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -428,7 +440,8 @@ const BASE_SHARED = {
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
     "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
     "directoryLink": "أدوات TaiOne الأخرى ↗",
-    "directoryAria": "أدوات TaiOne الأخرى (تفتح في علامة تبويب جديدة)"
+    "directoryAria": "أدوات TaiOne الأخرى (تفتح في علامة تبويب جديدة)",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -461,7 +474,8 @@ const BASE_SHARED = {
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
     "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
     "directoryLink": "TaiOne के अन्य टूल देखें ↗",
-    "directoryAria": "TaiOne के अन्य टूल देखें (नए टैब में खुलता है)"
+    "directoryAria": "TaiOne के अन्य टूल देखें (नए टैब में खुलता है)",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -494,7 +508,8 @@ const BASE_SHARED = {
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
     "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
     "directoryLink": "TaiOne-এর অন্যান্য টুল ↗",
-    "directoryAria": "TaiOne-এর অন্যান্য টুল (নতুন ট্যাবে খুলবে)"
+    "directoryAria": "TaiOne-এর অন্যান্য টুল (নতুন ট্যাবে খুলবে)",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -527,7 +542,8 @@ const BASE_SHARED = {
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
     "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
     "directoryLink": "Alat TaiOne lainnya ↗",
-    "directoryAria": "Alat TaiOne lainnya (buka di tab baru)"
+    "directoryAria": "Alat TaiOne lainnya (buka di tab baru)",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -560,7 +576,8 @@ const BASE_SHARED = {
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
     "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
     "directoryLink": "Các công cụ khác của TaiOne ↗",
-    "directoryAria": "Các công cụ khác của TaiOne (mở tab mới)"
+    "directoryAria": "Các công cụ khác của TaiOne (mở tab mới)",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -593,7 +610,8 @@ const BASE_SHARED = {
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
     "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
     "directoryLink": "เครื่องมืออื่นของ TaiOne ↗",
-    "directoryAria": "เครื่องมืออื่นของ TaiOne (เปิดแท็บใหม่)"
+    "directoryAria": "เครื่องมืออื่นของ TaiOne (เปิดแท็บใหม่)",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
